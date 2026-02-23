@@ -1,0 +1,107 @@
+* NGSPICE file created from Adder4.ext - technology: scmos
+
+* Black-box entry subcircuit for DFFSR abstract view
+.subckt DFFSR R S D CLK Q vdd gnd
+.ends
+
+* Black-box entry subcircuit for NOR2X1 abstract view
+.subckt NOR2X1 A B Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for OAI21X1 abstract view
+.subckt OAI21X1 A B C Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for FILL abstract view
+.subckt FILL vdd gnd
+.ends
+
+* Black-box entry subcircuit for INVX1 abstract view
+.subckt INVX1 A Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for AOI21X1 abstract view
+.subckt AOI21X1 A B C Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for OR2X2 abstract view
+.subckt OR2X2 A B Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for NAND2X1 abstract view
+.subckt NAND2X1 A B Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for AND2X2 abstract view
+.subckt AND2X2 A B Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for NAND3X1 abstract view
+.subckt NAND3X1 A B C Y vdd gnd
+.ends
+
+* Black-box entry subcircuit for BUFX2 abstract view
+.subckt BUFX2 A Y vdd gnd
+.ends
+
+.subckt Adder4 gnd vdd clk rst x[3] x[2] x[1] x[0] y[3] y[2] y[1] y[0] Cin Cout Sum[3]
++ Sum[2] Sum[1] Sum[0]
+X_83_ rst vdd _83_/D clk _83_/Q vdd gnd DFFSR
+X_49_ x[3] y[3] _49_/Y vdd gnd NOR2X1
+X_66_ _69_/Y _67_/Y _72_/Q _66_/Y vdd gnd OAI21X1
+XFILL22350x10950 vdd gnd FILL
+X_82_ rst vdd _82_/D clk _82_/Q vdd gnd DFFSR
+X_81_ Cin _81_/Y vdd gnd INVX1
+X_48_ _51_/Y _50_/Y _49_/Y _48_/Y vdd gnd AOI21X1
+X_65_ x[1] y[1] _65_/Y vdd gnd OR2X2
+X_80_ x[0] y[0] _80_/Y vdd gnd NAND2X1
+X_47_ x[3] y[3] _47_/Y vdd gnd AND2X2
+X_63_ _66_/Y _64_/Y _84_/D vdd gnd NAND2X1
+X_64_ _71_/Y _70_/Y _65_/Y _64_/Y vdd gnd NAND3X1
+X_46_ _49_/Y _47_/Y _52_/Q _46_/Y vdd gnd OAI21X1
+X_62_ rst vdd _68_/Y clk _62_/Q vdd gnd DFFSR
+X_61_ _62_/Q _61_/Y vdd gnd INVX1
+X_44_ _51_/Y _50_/Y _45_/Y _44_/Y vdd gnd NAND3X1
+X_45_ x[3] y[3] _45_/Y vdd gnd OR2X2
+X_43_ _46_/Y _44_/Y _82_/D vdd gnd NAND2X1
+X_60_ x[2] y[2] _60_/Y vdd gnd NAND2X1
+X_42_ rst vdd _48_/Y clk _42_/Q vdd gnd DFFSR
+X_41_ _85_/Q Sum[0] vdd gnd BUFX2
+XFILL22650x10950 vdd gnd FILL
+X_40_ _84_/Q Sum[1] vdd gnd BUFX2
+XFILL22050x7350 vdd gnd FILL
+XFILL22350x3750 vdd gnd FILL
+X_79_ x[0] y[0] _79_/Y vdd gnd NOR2X1
+XFILL22650x7350 vdd gnd FILL
+X_77_ x[0] y[0] _77_/Y vdd gnd AND2X2
+X_78_ _81_/Y _80_/Y _79_/Y _78_/Y vdd gnd AOI21X1
+X_76_ _79_/Y _77_/Y Cin _76_/Y vdd gnd OAI21X1
+X_58_ _61_/Y _60_/Y _59_/Y _58_/Y vdd gnd AOI21X1
+X_59_ x[2] y[2] _59_/Y vdd gnd NOR2X1
+X_75_ x[0] y[0] _75_/Y vdd gnd OR2X2
+X_57_ x[2] y[2] _57_/Y vdd gnd AND2X2
+X_74_ _81_/Y _80_/Y _75_/Y _74_/Y vdd gnd NAND3X1
+X_39_ _83_/Q Sum[2] vdd gnd BUFX2
+X_56_ _59_/Y _57_/Y _62_/Q _56_/Y vdd gnd OAI21X1
+X_73_ _76_/Y _74_/Y _85_/D vdd gnd NAND2X1
+X_38_ _82_/Q Sum[3] vdd gnd BUFX2
+X_55_ x[2] y[2] _55_/Y vdd gnd OR2X2
+X_72_ rst vdd _78_/Y clk _72_/Q vdd gnd DFFSR
+X_54_ _61_/Y _60_/Y _55_/Y _54_/Y vdd gnd NAND3X1
+X_37_ _42_/Q Cout vdd gnd BUFX2
+X_71_ _72_/Q _71_/Y vdd gnd INVX1
+X_53_ _56_/Y _54_/Y _83_/D vdd gnd NAND2X1
+XFILL22650x150 vdd gnd FILL
+X_70_ x[1] y[1] _70_/Y vdd gnd NAND2X1
+X_52_ rst vdd _58_/Y clk _52_/Q vdd gnd DFFSR
+X_51_ _52_/Q _51_/Y vdd gnd INVX1
+X_50_ x[3] y[3] _50_/Y vdd gnd NAND2X1
+XFILL22350x7350 vdd gnd FILL
+XFILL22650x3750 vdd gnd FILL
+X_69_ x[1] y[1] _69_/Y vdd gnd NOR2X1
+X_85_ rst vdd _85_/D clk _85_/Q vdd gnd DFFSR
+X_68_ _71_/Y _70_/Y _69_/Y _68_/Y vdd gnd AOI21X1
+X_84_ rst vdd _84_/D clk _84_/Q vdd gnd DFFSR
+X_67_ x[1] y[1] _67_/Y vdd gnd AND2X2
+.ends
+

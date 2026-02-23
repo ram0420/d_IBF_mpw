@@ -1,0 +1,114 @@
+* XSpice netlist created from SPICE and liberty sources by spi2xspice.py
+*SPICE netlist created from verilog structural netlist module Adder4 by vlog2Spice (qflow)
+** Start of included library /usr/local/share/qflow/tech/etri050/etri050_stdcells.sp
+* NGSPICE file created from khu_etri050_stdcells.ext - technology: scmos
+** End of included library /usr/local/share/qflow/tech/etri050/etri050_stdcells.sp
+.subckt Adder4 a_vdd a_gnd a_clk a_rst a_x_0_ a_x_1_ a_x_2_ a_x_3_ a_y_0_ a_y_1_ a_y_2_ a_y_3_ a_Cin a_Cout a_Sum_0_ a_Sum_1_ a_Sum_2_ a_Sum_3_
+A_37_ [_35_] Cout d_lut_BUFX2
+A_38_ [\FA3.Sum\] Sum_3_ d_lut_BUFX2
+A_39_ [\FA2.Sum\] Sum_2_ d_lut_BUFX2
+A_40_ [\FA1.Sum\] Sum_1_ d_lut_BUFX2
+A_41_ [\FA0.Sum\] Sum_0_ d_lut_BUFX2
+A_42_ _23_ clk ~vdd ~rst _35_ NULL ddflop
+A_43_ [_13_ _15_] _22_ d_lut_NAND2X1
+A_44_ [_9_ _10_ _14_] _15_ d_lut_NAND3X1
+A_45_ [x_3_ y_3_] _14_ d_lut_OR2X2
+A_46_ [_11_ _12_ \FA2.Cout\] _13_ d_lut_OAI21X1
+A_47_ [x_3_ y_3_] _12_ d_lut_AND2X2
+A_48_ [_9_ _10_ _11_] _23_ d_lut_AOI21X1
+A_49_ [x_3_ y_3_] _11_ d_lut_NOR2X1
+A_50_ [x_3_ y_3_] _10_ d_lut_NAND2X1
+A_51_ [\FA2.Cout\] _9_ d_lut_INVX1
+A_52_ _1_ clk ~vdd ~rst \FA2.Cout\ NULL ddflop
+A_53_ [_17_ _36_] _0_ d_lut_NAND2X1
+A_54_ [_34_ _31_ _16_] _36_ d_lut_NAND3X1
+A_55_ [x_2_ y_2_] _16_ d_lut_OR2X2
+A_56_ [_21_ _20_ \FA1.Cout\] _17_ d_lut_OAI21X1
+A_57_ [x_2_ y_2_] _20_ d_lut_AND2X2
+A_58_ [_34_ _31_ _21_] _1_ d_lut_AOI21X1
+A_59_ [x_2_ y_2_] _21_ d_lut_NOR2X1
+A_60_ [x_2_ y_2_] _31_ d_lut_NAND2X1
+A_61_ [\FA1.Cout\] _34_ d_lut_INVX1
+A_62_ _32_ clk ~vdd ~rst \FA1.Cout\ NULL ddflop
+A_63_ [_4_ _2_] _33_ d_lut_NAND2X1
+A_64_ [_8_ _7_ _3_] _2_ d_lut_NAND3X1
+A_65_ [x_1_ y_1_] _3_ d_lut_OR2X2
+A_66_ [_6_ _5_ \FA0.Cout\] _4_ d_lut_OAI21X1
+A_67_ [x_1_ y_1_] _5_ d_lut_AND2X2
+A_68_ [_8_ _7_ _6_] _32_ d_lut_AOI21X1
+A_69_ [x_1_ y_1_] _6_ d_lut_NOR2X1
+A_70_ [x_1_ y_1_] _7_ d_lut_NAND2X1
+A_71_ [\FA0.Cout\] _8_ d_lut_INVX1
+A_72_ _18_ clk ~vdd ~rst \FA0.Cout\ NULL ddflop
+A_73_ [_26_ _24_] _19_ d_lut_NAND2X1
+A_74_ [_30_ _29_ _25_] _24_ d_lut_NAND3X1
+A_75_ [x_0_ y_0_] _25_ d_lut_OR2X2
+A_76_ [_28_ _27_ Cin] _26_ d_lut_OAI21X1
+A_77_ [x_0_ y_0_] _27_ d_lut_AND2X2
+A_78_ [_30_ _29_ _28_] _18_ d_lut_AOI21X1
+A_79_ [x_0_ y_0_] _28_ d_lut_NOR2X1
+A_80_ [x_0_ y_0_] _29_ d_lut_NAND2X1
+A_81_ [Cin] _30_ d_lut_INVX1
+A_82_ _22_ clk ~vdd ~rst \FA3.Sum\ NULL ddflop
+A_83_ _0_ clk ~vdd ~rst \FA2.Sum\ NULL ddflop
+A_84_ _33_ clk ~vdd ~rst \FA1.Sum\ NULL ddflop
+A_85_ _19_ clk ~vdd ~rst \FA0.Sum\ NULL ddflop
+
+.model todig_5v adc_bridge(in_high=3.3333333333333335 in_low=1.6666666666666667 rise_delay=10n fall_delay=10n)
+.model toana_5v dac_bridge(out_high=5.0 out_low=0)
+
+.model ddflop d_dff(ic=0 rise_delay=1n fall_delay=1n)
+.model dlatch d_dlatch(ic=0 rise_delay=1n fall_delay=1n)
+.model dzero d_pulldown(load=1p)
+.model done d_pullup(load=1p)
+
+AA2D1 [a_vdd] [vdd] todig_5v
+AA2D2 [a_gnd] [gnd] todig_5v
+AA2D3 [a_clk] [clk] todig_5v
+AA2D4 [a_rst] [rst] todig_5v
+AA2D5 [a_x_0_] [x_0_] todig_5v
+AA2D6 [a_x_1_] [x_1_] todig_5v
+AA2D7 [a_x_2_] [x_2_] todig_5v
+AA2D8 [a_x_3_] [x_3_] todig_5v
+AA2D9 [a_y_0_] [y_0_] todig_5v
+AA2D10 [a_y_1_] [y_1_] todig_5v
+AA2D11 [a_y_2_] [y_2_] todig_5v
+AA2D12 [a_y_3_] [y_3_] todig_5v
+AA2D13 [a_Cin] [Cin] todig_5v
+AD2A1 [Cout] [a_Cout] toana_5v
+AD2A2 [Sum_0_] [a_Sum_0_] toana_5v
+AD2A3 [Sum_1_] [a_Sum_1_] toana_5v
+AD2A4 [Sum_2_] [a_Sum_2_] toana_5v
+AD2A5 [Sum_3_] [a_Sum_3_] toana_5v
+
+.ends
+
+* BUFX2 A
+.model d_lut_BUFX2 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "01")
+* DFFSR P0002
+* NAND2X1 (!(A B))
+.model d_lut_NAND2X1 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "1110")
+* NAND3X1 (!((A B) C))
+.model d_lut_NAND3X1 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "11111110")
+* OR2X2 (A+B)
+.model d_lut_OR2X2 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "0111")
+* OAI21X1 (!((A+B) C))
+.model d_lut_OAI21X1 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "11111000")
+* AND2X2 (A B)
+.model d_lut_AND2X2 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "0001")
+* AOI21X1 (!((A B)+C))
+.model d_lut_AOI21X1 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "11100000")
+* NOR2X1 (!(A+B))
+.model d_lut_NOR2X1 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "1000")
+* INVX1 (!A)
+.model d_lut_INVX1 d_lut (rise_delay=1n fall_delay=1n input_load=1p
++ table_values "10")
+.end

@@ -1,0 +1,912 @@
+Qflow synthesis logfile created on 2026. 02. 14. (토) 18:20:04 KST
+Running yosys for verilog parsing and synthesis
+yosys  -s Adder4.ys
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62+9 (git sha1 1717fa018, clang++ 14.0.0-1ubuntu1.1 -fPIC -O3)
+
+-- Executing script file `Adder4.ys' --
+
+1. Executing Liberty frontend: /usr/local/share/qflow/tech/etri050/etri05_stdcells.lib
+Imported 39 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/source/Adder4.v
+Parsing Verilog input from `/home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/source/Adder4.v' to AST representation.
+Generating RTLIL representation for module `\Adder4'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: FullAdder.v
+Parsing Verilog input from `FullAdder.v' to AST representation.
+Generating RTLIL representation for module `\FullAdder'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \Adder4
+Used module:     \FullAdder
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \Adder4
+Used module:     \FullAdder
+Removed 0 unused modules.
+Mapping positional arguments of cell Adder4.FA3 (FullAdder).
+Mapping positional arguments of cell Adder4.FA2 (FullAdder).
+Mapping positional arguments of cell Adder4.FA1 (FullAdder).
+Mapping positional arguments of cell Adder4.FA0 (FullAdder).
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$FullAdder.v:12$1 in module FullAdder.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\FullAdder.$proc$FullAdder.v:12$1'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\FullAdder.$proc$FullAdder.v:12$1'.
+     1/2: $0\Cout[0:0]
+     2/2: $0\Sum[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\FullAdder.\Cout' using process `\FullAdder.$proc$FullAdder.v:12$1'.
+  created $adff cell `$procdff$14' with positive edge clock and positive level reset.
+Creating register for signal `\FullAdder.\Sum' using process `\FullAdder.$proc$FullAdder.v:12$1'.
+  created $adff cell `$procdff$19' with positive edge clock and positive level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `FullAdder.$proc$FullAdder.v:12$1'.
+Cleaned up 0 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+<suppressed ~4 debug messages>
+Optimizing module Adder4.
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+Removed 3 unused cells and 7 unused wires.
+<suppressed ~4 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module FullAdder...
+Checking module Adder4...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FullAdder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Adder4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FullAdder.
+  Optimizing cells in module \Adder4.
+Performed a total of 0 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FullAdder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Adder4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FullAdder.
+  Optimizing cells in module \Adder4.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module FullAdder:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module Adder4:
+  created 0 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FullAdder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Adder4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FullAdder.
+  Optimizing cells in module \Adder4.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+<suppressed ~1 debug messages>
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.17.5. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FullAdder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Adder4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FullAdder.
+  Optimizing cells in module \Adder4.
+Performed a total of 0 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /usr/local/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/local/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $adff.
+No more expansions possible.
+<suppressed ~86 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Extracting gate netlist of module `\FullAdder' to `<abc-temp-dir>/input.blif'..
+
+4.22.1.1. Executed ABC.
+Extracted 7 gates and 10 wires to a netlist network with 3 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Feb  9 2026 13:31:57)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library /tmp/yosys-abc-4zKOZc/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+4.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+4.22.2. Extracting gate netlist of module `\Adder4' to `<abc-temp-dir>/input.blif'..
+Don't call ABC as there is nothing to map.
+
+4.22.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Removing temp directory.
+Removing global temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `Adder4'. Setting top module to Adder4.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \Adder4
+Used module:     \FullAdder
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \Adder4
+Used module:     \FullAdder
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== FullAdder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+       14 wire bits
+        7 public wires
+        7 public wire bits
+        7 ports
+        7 port bits
+        9 cells
+        3   $_AND_
+        2   $_DFF_PN0_
+        2   $_OR_
+        2   $_XOR_
+
+=== Adder4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+       20 wire bits
+        8 public wires
+       20 public wire bits
+        7 ports
+       16 port bits
+        4 submodules
+        4   FullAdder
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       36 Adder4
+        9 FullAdder
+
+        +----------Count including submodules.
+        | 
+       64 wires
+       76 wire bits
+       36 public wires
+       48 public wire bits
+       35 ports
+       44 port bits
+        - memories
+        - memory bits
+        - processes
+       36 cells
+       12   $_AND_
+        8   $_DFF_PN0_
+        8   $_OR_
+        8   $_XOR_
+        4 submodules
+        4   FullAdder
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module FullAdder...
+Checking module Adder4...
+Found and reported 0 problems.
+
+5. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFFNEGX1 (noninv, pins=3, area=864.00) is a direct match for cell type $_DFF_N_.
+  cell DFFPOSX1 (noninv, pins=3, area=864.00) is a direct match for cell type $_DFF_P_.
+  cell DFFSR (noninv, pins=5, area=1584.00) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    \DFFNEGX1 _DFF_N_ (.CLK( C), .D( D), .Q( Q));
+    \DFFPOSX1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    unmapped dff cell: $_DFF_PN0_
+    unmapped dff cell: $_DFF_PN1_
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFSR _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .R( R), .S( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\FullAdder':
+  mapped 2 $_DFFSR_PNN_ cells to \DFFSR cells.
+Mapping DFF cells in module `\Adder4':
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \FullAdder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Adder4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \FullAdder.
+  Optimizing cells in module \Adder4.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\FullAdder'.
+Computing hashes of 9 cells of `\FullAdder'.
+Finding duplicate cells in `\FullAdder'.
+Finding identical cells in module `\Adder4'.
+Computing hashes of 4 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \FullAdder..
+Finding unused cells or wires in module \Adder4..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module FullAdder.
+Optimizing module Adder4.
+
+6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\FullAdder' to `<abc-temp-dir>/input.blif'..
+
+7.1.1. Executed ABC.
+Extracted 7 gates and 10 wires to a netlist network with 3 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /usr/local/share/qflow/tech/etri050/etri05_stdcells.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.00 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFNEGX1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFPOSX1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFSR".
+ABC: Scl_LibertyReadGenlib() skipped cell "FAX1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "HAX1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LATCH".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "PADINOUT".
+ABC: Scl_LibertyReadGenlib() skipped cell "TBUFX1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "TBUFX2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "XNOR2X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "XOR2X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "PADFC" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "PADNC" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "PADVDD" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "PADGND" without logic function.
+ABC: Library "etri05_stdcells" from "/usr/local/share/qflow/tech/etri050/etri05_stdcells.lib" has 24 cells (15 skipped: 4 seq; 1 tri-state; 4 no func; 6 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.01 sec
+ABC: Memory =    0.51 MB. Time =     0.01 sec
+ABC: + strash 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + ifraig 
+ABC: + retime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + map -M 1 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:            AND2X2 cells:        1
+ABC RESULTS:           AOI21X1 cells:        1
+ABC RESULTS:             INVX1 cells:        1
+ABC RESULTS:           NAND2X1 cells:        2
+ABC RESULTS:           NAND3X1 cells:        1
+ABC RESULTS:            NOR2X1 cells:        1
+ABC RESULTS:           OAI21X1 cells:        1
+ABC RESULTS:             OR2X2 cells:        1
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+7.2. Extracting gate netlist of module `\Adder4' to `<abc-temp-dir>/input.blif'..
+Don't call ABC as there is nothing to map.
+
+7.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Removing temp directory.
+Removing global temp directory.
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module FullAdder.
+<suppressed ~4 debug messages>
+
+9. Executing SETUNDEF pass (replace undef values with defined constants).
+Removed 0 unused cells and 62 unused wires.
+
+10. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
+Mapping port Adder4.Sum using BUFX2.
+Mapping port Adder4.Cout using BUFX2.
+Don't map input port Adder4.Cin: Missing option -inpad.
+Don't map input port Adder4.y: Missing option -inpad.
+Don't map input port Adder4.x: Missing option -inpad.
+Don't map input port Adder4.rst: Missing option -inpad.
+Don't map input port Adder4.clk: Missing option -inpad.
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Adder4.
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Adder4'.
+Computing hashes of 53 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Adder4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Adder4.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Adder4'.
+Computing hashes of 53 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Adder4..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Adder4.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Adder4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Adder4.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Adder4'.
+Computing hashes of 53 cells of `\Adder4'.
+Finding duplicate cells in `\Adder4'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Adder4..
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Adder4.
+
+11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\Adder4'.
+
+13. Printing statistics.
+
+=== Adder4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       51 wires
+       60 wire bits
+       51 public wires
+       60 public wire bits
+        7 ports
+       16 port bits
+       53 cells
+        4   $scopeinfo
+        4   AND2X2
+        4   AOI21X1
+        5   BUFX2
+        8   DFFSR
+        4   INVX1
+        8   NAND2X1
+        4   NAND3X1
+        4   NOR2X1
+        4   OAI21X1
+        4   OR2X2
+
+End of script. Logfile hash: fa2f47f69d, CPU: user 0.09s system 0.01s, MEM: 18.00 MB peak
+Yosys 0.62+9 (git sha1 1717fa018, clang++ 14.0.0-1ubuntu1.1 -fPIC -O3)
+Time spent: 55% 2x abc (0 sec), 10% 18x opt_expr (0 sec), ...
+Running getpowerground to determine power and ground net names.
+getpowerground.tcl  /usr/local/share/qflow/tech/etri050/etri050_stdcells.lef
+Running vlogFanout
+vlogFanout -l 300 -c 75 -I Adder4_nofanout -s nullstring -p /usr/local/share/qflow/tech/etri050/etri05_stdcells.lib -b BUFX2,CLKBUF1 -i A,A -o Y,Y Adder4_mapped.v Adder4_sized.v
+
+vlogFanout for qflow 1.4.100
+Parsing library "etri05_stdcells"
+End of library at line 6613
+Lib Read:  Processed 6615 lines.
+Top internal fanout is 2 (load 279.391) from node _28_,
+driven by NOR2X1 with strength 186.879 (fF driven at latency 300)
+Top fanout load-to-strength ratio is 1.17149 (latency = 351.446 ps)
+Top input node fanout is 8 (load 344.142) from node rst.
+0 gates exceed specified minimum load.
+0 buffers were added.
+Warning 1: load of 183.7 is 1.10178 times greater than strongest gate DFFSR
+This warning will only be repeated for larger overload ratios.  Warning count reflects
+the total number of overloaded nets.
+Warning 2: load of 205.322 is 1.23147 times greater than strongest gate DFFSR
+0 gates were changed.
+
+Gate counts by drive strength:
+
+	"" gates	In: 8    	Out: 8    	+0
+	"1" gates	In: 28    	Out: 28    	+0
+	"2" gates	In: 13    	Out: 13    	+0
+
+Number of gates changed: 0
+Running vlog2Verilog for antenna cell mapping.
+vlog2Verilog -c -p -v vdd -g gnd  -l /usr/local/share/qflow/tech/etri050/etri050_stdcells.lef 
+   -o Adder4.v Adder4_sized.v
+
+Generating RTL verilog and SPICE netlist file in directory
+	 /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis
+Files:
+   Verilog: /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis/Adder4.rtl.v
+   Verilog: /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis/Adder4.rtlnopwr.v
+   Verilog: /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis/Adder4.rtlbb.v
+   Spice:   /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis/Adder4.spc
+
+Running vlog2Verilog.
+vlog2Verilog -c -v vdd -g gnd  -l /usr/local/share/qflow/tech/etri050/etri050_stdcells.lef 
+	-o Adder4.rtl.v
+   Adder4.v
+vlog2Verilog -c -p -v vdd -g gnd  -l /usr/local/share/qflow/tech/etri050/etri050_stdcells.lef 
+	-o Adder4.rtlnopwr.v
+   Adder4.v
+/usr/local/share/qflow/bin/vlog2Verilog -c -p -b -n -v vdd -g gnd  -l /usr/local/share/qflow/tech/etri050/etri050_stdcells.lef
+   -o Adder4.rtlbb.v
+Running vlog2Spice.
+vlog2Spice -i -l  /usr/local/share/qflow/tech/etri050/etri050_stdcells.sp -o Adder4.spc Adder4.rtl.v
+Running spi2xspice.py
+spi2xspice.py "/usr/local/share/qflow/tech/etri050/etri05_stdcells.lib" Adder4.spc Adder4.xspice
+
+Synthesis script ended on 2026. 02. 14. (토) 18:20:04 KST

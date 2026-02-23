@@ -1,0 +1,22 @@
+padgroup INPUTS permute
+twpin_clk     nonfixed
+twpin_rst     nonfixed
+twpin_Cin     nonfixed
+twpin_x[0]    nonfixed
+twpin_x[1]    nonfixed
+twpin_x[2]    nonfixed
+twpin_x[3]    nonfixed
+twpin_y[0]    nonfixed
+twpin_y[1]    nonfixed
+twpin_y[2]    nonfixed
+twpin_y[3]    nonfixed
+restrict side L
+
+padgroup OUTPUTS permute
+twpin_Sum[0]  nonfixed
+twpin_Sum[1]  nonfixed
+twpin_Sum[2]  nonfixed
+twpin_Sum[3]  nonfixed
+twpin_Cout    nonfixed
+restrict side R
+

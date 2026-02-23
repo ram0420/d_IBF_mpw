@@ -1,0 +1,438 @@
+Qflow route logfile created on 2026. 02. 14. (토) 18:20:25 KST
+qrouter -noc  -s Adder4.cfg
+Qrouter detail maze router version 1.4.90.T
+Reading LEF data from file /usr/local/share/qflow/tech/etri050/etri050_stdcells.lef.
+LEF Read, Line 113: NOTE:  Old format VIARULE ignored.
+LEF Read, Line 114: NOTE:  Old format VIARULE ignored.
+LEF Read, Line 118: NOTE:  Old format VIARULE ignored.
+LEF Read, Line 119: NOTE:  Old format VIARULE ignored.
+LEF Read, Line 130: NOTE:  Old format VIARULE ignored.
+LEF Read, Line 131: NOTE:  Old format VIARULE ignored.
+LEF Read, Line 135: NOTE:  Old format VIARULE ignored.
+LEF Read, Line 136: NOTE:  Old format VIARULE ignored.
+LEF file:  Defines site corner (ignored)
+LEF file:  Defines site IO (ignored)
+LEF file:  Defines site core (ignored)
+LEF read: Processed 3266 lines.
+LEF Read: encountered 0 errors and 8 warnings total.
+Reading DEF data from file Adder4.def.
+Diagnostic: Design name: "Adder4"
+  Processed 0 vias total.
+  Processed 57 subcell instances total.
+  Processed 18 pins total.
+  Processed 61 nets total (0 fixed).
+  Processed 2 special nets total (3 fixed).
+DEF read: Processed 392 lines.
+Output scale = microns / 100, precision 1
+There are 62 nets in this design.
+*** Running stage1 routing with defaults
+Finished routing net clk
+Nets remaining: 61
+Finished routing net rst
+Nets remaining: 60
+Failed to route net vdd
+Finished routing net x[3]
+Nets remaining: 59
+Finished routing net y[3]
+Nets remaining: 58
+Finished routing net x[2]
+Nets remaining: 57
+Finished routing net y[2]
+Nets remaining: 56
+Finished routing net x[1]
+Nets remaining: 55
+Finished routing net y[1]
+Nets remaining: 54
+Finished routing net x[0]
+Nets remaining: 53
+Finished routing net y[0]
+Nets remaining: 52
+Finished routing net _9_
+Nets remaining: 51
+Finished routing net _10_
+Nets remaining: 50
+Finished routing net _11_
+Nets remaining: 49
+Finished routing net \FA2.Cout\
+Nets remaining: 48
+Finished routing net _34_
+Nets remaining: 47
+Finished routing net _31_
+Nets remaining: 46
+Finished routing net _21_
+Nets remaining: 45
+Finished routing net \FA1.Cout\
+Nets remaining: 44
+Finished routing net _8_
+Nets remaining: 43
+Finished routing net _7_
+Nets remaining: 42
+Finished routing net _6_
+Nets remaining: 41
+Finished routing net \FA0.Cout\
+Nets remaining: 40
+Finished routing net _30_
+Nets remaining: 39
+Finished routing net _29_
+Nets remaining: 38
+Finished routing net _28_
+Nets remaining: 37
+Finished routing net Cin
+Nets remaining: 36
+Finished routing net _35_
+Nets remaining: 35
+Finished routing net Cout
+Nets remaining: 34
+Finished routing net \FA3.Sum\
+Nets remaining: 33
+Finished routing net Sum[3]
+Nets remaining: 32
+Finished routing net \FA2.Sum\
+Nets remaining: 31
+Finished routing net Sum[2]
+Nets remaining: 30
+Finished routing net \FA1.Sum\
+Nets remaining: 29
+Finished routing net Sum[1]
+Nets remaining: 28
+Finished routing net \FA0.Sum\
+Nets remaining: 27
+Finished routing net Sum[0]
+Nets remaining: 26
+Finished routing net _23_
+Nets remaining: 25
+Finished routing net _13_
+Nets remaining: 24
+Finished routing net _15_
+Nets remaining: 23
+Finished routing net _22_
+Nets remaining: 22
+Finished routing net _14_
+Nets remaining: 21
+Finished routing net _12_
+Nets remaining: 20
+Finished routing net _1_
+Nets remaining: 19
+Finished routing net _17_
+Nets remaining: 18
+Finished routing net _36_
+Nets remaining: 17
+Finished routing net _0_
+Nets remaining: 16
+Finished routing net _16_
+Nets remaining: 15
+Finished routing net _20_
+Nets remaining: 14
+Finished routing net _32_
+Nets remaining: 13
+Finished routing net _4_
+Nets remaining: 12
+Finished routing net _2_
+Nets remaining: 11
+Finished routing net _33_
+Nets remaining: 10
+Finished routing net _3_
+Nets remaining: 9
+Finished routing net _5_
+Nets remaining: 8
+Finished routing net _18_
+Nets remaining: 7
+Failed to route net _26_
+Finished routing net _24_
+Nets remaining: 6
+Finished routing net _19_
+Nets remaining: 5
+Finished routing net _25_
+Nets remaining: 4
+Failed to route net _27_
+
+----------------------------------------------
+Progress: Stage 1 total routes completed: 116
+Failed net routes: 3
+----------------------------------------------
+*** Running stage2 routing with options mask 10, effort 10
+Nets remaining: 3
+Best route of _27_ collides with nets: y[1] _28_ 
+Ripping up blocking net y[1]
+Ripping up blocking net _28_
+Nets remaining: 4
+Nets remaining: 3
+Nets remaining: 2
+Nets remaining: 1
+Best route of _28_ collides with net: _27_ 
+Ripping up blocking net _27_
+Nets remaining: 1
+Best route of _27_ collides with net: x[3] 
+Ripping up blocking net x[3]
+Nets remaining: 1
+
+----------------------------------------------
+Progress: Stage 2 total routes completed: 133
+No failed routes!
+----------------------------------------------
+*** Running stage3 routing with defaults, 1st round
+Finished routing net clk
+Nets remaining: 61
+Finished routing net rst
+Nets remaining: 60
+Failed to route net vdd; restoring original
+Finished routing net x[3]
+Nets remaining: 58
+Finished routing net y[3]
+Nets remaining: 57
+Finished routing net x[2]
+Nets remaining: 56
+Finished routing net y[2]
+Nets remaining: 55
+Finished routing net x[1]
+Nets remaining: 54
+Finished routing net y[1]
+Nets remaining: 53
+Finished routing net x[0]
+Nets remaining: 52
+Finished routing net y[0]
+Nets remaining: 51
+Finished routing net _9_
+Nets remaining: 50
+Finished routing net _10_
+Nets remaining: 49
+Finished routing net _11_
+Nets remaining: 48
+Finished routing net \FA2.Cout\
+Nets remaining: 47
+Finished routing net _34_
+Nets remaining: 46
+Finished routing net _31_
+Nets remaining: 45
+Finished routing net _21_
+Nets remaining: 44
+Finished routing net \FA1.Cout\
+Nets remaining: 43
+Finished routing net _8_
+Nets remaining: 42
+Finished routing net _7_
+Nets remaining: 41
+Finished routing net _6_
+Nets remaining: 40
+Finished routing net \FA0.Cout\
+Nets remaining: 39
+Finished routing net _30_
+Nets remaining: 38
+Finished routing net _29_
+Nets remaining: 37
+Finished routing net _28_
+Nets remaining: 36
+Finished routing net Cin
+Nets remaining: 35
+Finished routing net _35_
+Nets remaining: 34
+Finished routing net Cout
+Nets remaining: 33
+Finished routing net \FA3.Sum\
+Nets remaining: 32
+Keeping route for net Sum[3]
+Finished routing net \FA2.Sum\
+Nets remaining: 30
+Finished routing net Sum[2]
+Nets remaining: 29
+Finished routing net \FA1.Sum\
+Nets remaining: 28
+Keeping route for net Sum[1]
+Finished routing net \FA0.Sum\
+Nets remaining: 26
+Keeping route for net Sum[0]
+Finished routing net _23_
+Nets remaining: 24
+Finished routing net _13_
+Nets remaining: 23
+Finished routing net _15_
+Nets remaining: 22
+Finished routing net _22_
+Nets remaining: 21
+Finished routing net _14_
+Nets remaining: 20
+Finished routing net _12_
+Nets remaining: 19
+Keeping route for net _1_
+Finished routing net _17_
+Nets remaining: 17
+Keeping route for net _36_
+Finished routing net _0_
+Nets remaining: 15
+Finished routing net _16_
+Nets remaining: 14
+Finished routing net _20_
+Nets remaining: 13
+Finished routing net _32_
+Nets remaining: 12
+Finished routing net _4_
+Nets remaining: 11
+Keeping route for net _2_
+Finished routing net _33_
+Nets remaining: 9
+Finished routing net _3_
+Nets remaining: 8
+Finished routing net _5_
+Nets remaining: 7
+Finished routing net _18_
+Nets remaining: 6
+Finished routing net _26_
+Nets remaining: 5
+Keeping route for net _24_
+Finished routing net _19_
+Nets remaining: 3
+Finished routing net _25_
+Nets remaining: 2
+Finished routing net _27_
+Nets remaining: 1
+
+----------------------------------------------
+Progress: Stage 3 total routes completed: 244
+No failed routes!
+----------------------------------------------
+*** Running stage3 routing with defaults, 2nd round
+Finished routing net clk
+Nets remaining: 61
+Finished routing net rst
+Nets remaining: 60
+Finished routing net vdd
+Nets remaining: 59
+Finished routing net x[3]
+Nets remaining: 58
+Finished routing net y[3]
+Nets remaining: 57
+Finished routing net x[2]
+Nets remaining: 56
+Finished routing net y[2]
+Nets remaining: 55
+Finished routing net x[1]
+Nets remaining: 54
+Finished routing net y[1]
+Nets remaining: 53
+Finished routing net x[0]
+Nets remaining: 52
+Finished routing net y[0]
+Nets remaining: 51
+Finished routing net _9_
+Nets remaining: 50
+Finished routing net _10_
+Nets remaining: 49
+Finished routing net _11_
+Nets remaining: 48
+Finished routing net \FA2.Cout\
+Nets remaining: 47
+Finished routing net _34_
+Nets remaining: 46
+Finished routing net _31_
+Nets remaining: 45
+Finished routing net _21_
+Nets remaining: 44
+Finished routing net \FA1.Cout\
+Nets remaining: 43
+Finished routing net _8_
+Nets remaining: 42
+Finished routing net _7_
+Nets remaining: 41
+Finished routing net _6_
+Nets remaining: 40
+Finished routing net \FA0.Cout\
+Nets remaining: 39
+Finished routing net _30_
+Nets remaining: 38
+Finished routing net _29_
+Nets remaining: 37
+Finished routing net _28_
+Nets remaining: 36
+Finished routing net Cin
+Nets remaining: 35
+Finished routing net _35_
+Nets remaining: 34
+Finished routing net Cout
+Nets remaining: 33
+Finished routing net \FA3.Sum\
+Nets remaining: 32
+Keeping route for net Sum[3]
+Keeping route for net \FA2.Sum\
+Finished routing net Sum[2]
+Nets remaining: 29
+Finished routing net \FA1.Sum\
+Nets remaining: 28
+Keeping route for net Sum[1]
+Finished routing net \FA0.Sum\
+Nets remaining: 26
+Keeping route for net Sum[0]
+Finished routing net _23_
+Nets remaining: 24
+Finished routing net _13_
+Nets remaining: 23
+Finished routing net _15_
+Nets remaining: 22
+Finished routing net _22_
+Nets remaining: 21
+Finished routing net _14_
+Nets remaining: 20
+Finished routing net _12_
+Nets remaining: 19
+Keeping route for net _1_
+Finished routing net _17_
+Nets remaining: 17
+Keeping route for net _36_
+Finished routing net _0_
+Nets remaining: 15
+Finished routing net _16_
+Nets remaining: 14
+Finished routing net _20_
+Nets remaining: 13
+Finished routing net _32_
+Nets remaining: 12
+Finished routing net _4_
+Nets remaining: 11
+Keeping route for net _2_
+Finished routing net _33_
+Nets remaining: 9
+Keeping route for net _3_
+Finished routing net _5_
+Nets remaining: 7
+Finished routing net _18_
+Nets remaining: 6
+Finished routing net _26_
+Nets remaining: 5
+Keeping route for net _24_
+Finished routing net _19_
+Nets remaining: 3
+Finished routing net _25_
+Nets remaining: 2
+Finished routing net _27_
+Nets remaining: 1
+
+----------------------------------------------
+Progress: Stage 3 total routes completed: 356
+Failed net routes: 1
+----------------------------------------------
+*** Running stage2 routing with options mask none
+Nets remaining: 1
+
+----------------------------------------------
+Progress: Stage 2 total routes completed: 357
+No failed routes!
+----------------------------------------------
+*** Writing DEF file Adder4_route.def
+emit_routes():  DEF file has 61 nets and 3 specialnets.
+but qrouter wants to write 62 nets and specialnets.
+----------------------------------------------
+Final: No failed routes!
+----------------------------------------------
+*** Writing RC file Adder4_route.rc
+DEF2Verilog -v /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis/Adder4.rtlnopwr.v -o /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis/Adder4_postroute.v
+-p vdd -g gnd  -l  /usr/local/share/qflow/tech/etri050/etri050_stdcells.lef Adder4_route.def
+
+Generating RTL verilog and SPICE netlist file in directory
+   /home/yeram/Desktop/ETRI-0.5um-CMOS-MPW-Std-Cell-DK/Tutorials_yeram/Full_Adder/synthesis
+Running vlog2Verilog.
+vlog2Verilog -c -v vdd -g gnd -o Adder4.rtl.anno.v Adder4_postroute.v
+vlog2Verilog -c -p -v vdd -g gnd -o Adder4.rtlnopwr.anno.v Adder4_postroute.v
+/usr/local/share/qflow/bin/vlog2Verilog -c -b -p -n -v vdd -g gnd -o Adder4.rtlbb.anno.v Adder4_postroute.v
+Running vlog2Spice.
+vlog2Spice -i -l  /usr/local/share/qflow/tech/etri050/etri050_stdcells.sp -o Adder4.anno.spc Adder4.rtl.anno.v
+Warning:  No SPICE subcircuit for FILL.  Pin order will be arbitrary.
+Router script ended on 2026. 02. 14. (토) 18:20:26 KST

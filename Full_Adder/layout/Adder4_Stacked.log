@@ -1,0 +1,10 @@
+--------------------
+Checking Stacked VIA in Adder4.mag
+     From VIA: << m2contact >>
+     To VIA  : << m3contact >>
+     Margin  : 6
+Mult=1 / Div=2
+
+[0]
+***************************************
+No stacked Contact and/or Via found.

@@ -1,0 +1,392 @@
+VERSION 5.6 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN Adder4 ;
+UNITS DISTANCE MICRONS 100 ;
+
+DIEAREA ( -600 0 ) ( 23700 18300 ) ;
+
+TRACKS Y 0 DO 62 STEP 300 LAYER metal1 ;
+TRACKS X -600 DO 82 STEP 300 LAYER metal2 ;
+TRACKS Y 0 DO 62 STEP 300 LAYER metal3 ;
+
+VIAS 0 ;
+END VIAS
+
+COMPONENTS 57 ;
+- _67_ AND2X2 + PLACED ( 150 150 ) FS ;
+- _65_ OR2X2 + PLACED ( 1650 150 ) FS ;
+- _64_ NAND3X1 + PLACED ( 3150 150 ) FS ;
+- _71_ INVX1 + PLACED ( 4650 150 ) S ;
+- _66_ OAI21X1 + PLACED ( 5550 150 ) FS ;
+- _63_ NAND2X1 + PLACED ( 7050 150 ) FS ;
+- _72_ DFFSR + PLACED ( 8250 150 ) S ;
+- _84_ DFFSR + PLACED ( 15450 150 ) FS ;
+- _69_ NOR2X1 + PLACED ( 150 3750 ) FN ;
+- _70_ NAND2X1 + PLACED ( 1350 3750 ) N ;
+- _68_ AOI21X1 + PLACED ( 2550 3750 ) N ;
+- _73_ NAND2X1 + PLACED ( 4050 3750 ) N ;
+- _62_ DFFSR + PLACED ( 5250 3750 ) FN ;
+- _85_ DFFSR + PLACED ( 12450 3750 ) N ;
+- _48_ AOI21X1 + PLACED ( 19650 3750 ) N ;
+- _41_ BUFX2 + PLACED ( 21150 3750 ) N ;
+- _76_ OAI21X1 + PLACED ( 150 7350 ) S ;
+- _81_ INVX1 + PLACED ( 1650 7350 ) FS ;
+- _78_ AOI21X1 + PLACED ( 2550 7350 ) FS ;
+- _74_ NAND3X1 + PLACED ( 4050 7350 ) FS ;
+- _47_ AND2X2 + PLACED ( 5550 7350 ) FS ;
+- _49_ NOR2X1 + PLACED ( 7050 7350 ) S ;
+- _50_ NAND2X1 + PLACED ( 8250 7350 ) S ;
+- _45_ OR2X2 + PLACED ( 9450 7350 ) FS ;
+- _46_ OAI21X1 + PLACED ( 10950 7350 ) FS ;
+- _51_ INVX1 + PLACED ( 12450 7350 ) FS ;
+- _44_ NAND3X1 + PLACED ( 13350 7350 ) FS ;
+- _42_ DFFSR + PLACED ( 14850 7350 ) FS ;
+- _77_ AND2X2 + PLACED ( 150 10950 ) N ;
+- _79_ NOR2X1 + PLACED ( 1650 10950 ) FN ;
+- _80_ NAND2X1 + PLACED ( 2850 10950 ) FN ;
+- _75_ OR2X2 + PLACED ( 4050 10950 ) N ;
+- _52_ DFFSR + PLACED ( 5550 10950 ) N ;
+- _82_ DFFSR + PLACED ( 12750 10950 ) N ;
+- _37_ BUFX2 + PLACED ( 19950 10950 ) FN ;
+- _40_ BUFX2 + PLACED ( 21150 10950 ) N ;
+- _57_ AND2X2 + PLACED ( 150 14550 ) FS ;
+- _60_ NAND2X1 + PLACED ( 1650 14550 ) S ;
+- _59_ NOR2X1 + PLACED ( 2850 14550 ) S ;
+- _55_ OR2X2 + PLACED ( 4050 14550 ) FS ;
+- _56_ OAI21X1 + PLACED ( 5550 14550 ) FS ;
+- _61_ INVX1 + PLACED ( 7050 14550 ) FS ;
+- _58_ AOI21X1 + PLACED ( 7950 14550 ) S ;
+- _54_ NAND3X1 + PLACED ( 9450 14550 ) FS ;
+- _53_ NAND2X1 + PLACED ( 10950 14550 ) FS ;
+- _43_ NAND2X1 + PLACED ( 12150 14550 ) FS ;
+- _83_ DFFSR + PLACED ( 13350 14550 ) FS ;
+- _39_ BUFX2 + PLACED ( 20550 14550 ) FS ;
+- _38_ BUFX2 + PLACED ( 21750 14550 ) FS ;
+- FILL22650x150 FILL + PLACED ( 22650 150 ) S ;
+- FILL22350x3750 FILL + PLACED ( 22350 3750 ) N ;
+- FILL22650x3750 FILL + PLACED ( 22650 3750 ) N ;
+- FILL22050x7350 FILL + PLACED ( 22050 7350 ) S ;
+- FILL22350x7350 FILL + PLACED ( 22350 7350 ) S ;
+- FILL22650x7350 FILL + PLACED ( 22650 7350 ) S ;
+- FILL22350x10950 FILL + PLACED ( 22350 10950 ) N ;
+- FILL22650x10950 FILL + PLACED ( 22650 10950 ) N ;
+END COMPONENTS
+
+PINS 18 ;
+- gnd + NET gnd
+  + LAYER metal1 ( -450 0 ) ( 450 0 )
+  + PLACED ( 23580 30 ) N ;
+- vdd + NET vdd
+  + LAYER metal1 ( -450 0 ) ( 450 0 )
+  + PLACED ( -480 30 ) N ;
+- clk + NET clk
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 5700 ) N ;
+- rst + NET rst
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 12300 ) N ;
+- x[3] + NET x[3]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 15600 ) N ;
+- x[2] + NET x[2]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 15000 ) N ;
+- x[1] + NET x[1]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 14100 ) N ;
+- x[0] + NET x[0]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 13500 ) N ;
+- y[3] + NET y[3]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( 6300 18300 ) N ;
+- y[2] + NET y[2]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 17400 ) N ;
+- y[1] + NET y[1]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 16800 ) N ;
+- y[0] + NET y[0]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 16200 ) N ;
+- Cin + NET Cin
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( -300 12900 ) N ;
+- Cout + NET Cout
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( 23700 17400 ) N ;
+- Sum[3] + NET Sum[3]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( 23700 16800 ) N ;
+- Sum[2] + NET Sum[2]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( 23700 16200 ) N ;
+- Sum[1] + NET Sum[1]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( 23700 12600 ) N ;
+- Sum[0] + NET Sum[0]
+  + LAYER metal3 ( -60 -60 ) ( 60 60 )
+  + PLACED ( 23700 5400 ) N ;
+END PINS
+
+NETS 61 ;
+- _35_
+  ( _42_ Q ) 
+  ( _37_ A ) ;
+- Cout
+  ( PIN Cout ) 
+  ( _37_ Y ) ;
+- \FA3.Sum\
+  ( _82_ Q ) 
+  ( _38_ A ) ;
+- Sum[3]
+  ( PIN Sum[3] ) 
+  ( _38_ Y ) ;
+- \FA2.Sum\
+  ( _83_ Q ) 
+  ( _39_ A ) ;
+- Sum[2]
+  ( PIN Sum[2] ) 
+  ( _39_ Y ) ;
+- \FA1.Sum\
+  ( _84_ Q ) 
+  ( _40_ A ) ;
+- Sum[1]
+  ( PIN Sum[1] ) 
+  ( _40_ Y ) ;
+- \FA0.Sum\
+  ( _85_ Q ) 
+  ( _41_ A ) ;
+- Sum[0]
+  ( PIN Sum[0] ) 
+  ( _41_ Y ) ;
+- clk
+  ( PIN clk ) 
+  ( _85_ CLK ) 
+  ( _84_ CLK ) 
+  ( _83_ CLK ) 
+  ( _82_ CLK ) 
+  ( _72_ CLK ) 
+  ( _62_ CLK ) 
+  ( _52_ CLK ) 
+  ( _42_ CLK ) ;
+- _23_
+  ( _48_ Y ) 
+  ( _42_ D ) ;
+- rst
+  ( PIN rst ) 
+  ( _85_ R ) 
+  ( _84_ R ) 
+  ( _83_ R ) 
+  ( _82_ R ) 
+  ( _72_ R ) 
+  ( _62_ R ) 
+  ( _52_ R ) 
+  ( _42_ R ) ;
+- vdd
+  ( _85_ S ) 
+  ( _84_ S ) 
+  ( _83_ S ) 
+  ( _82_ S ) 
+  ( _72_ S ) 
+  ( _62_ S ) 
+  ( _52_ S ) 
+  ( _42_ S ) ;
+- _13_
+  ( _46_ Y ) 
+  ( _43_ A ) ;
+- _15_
+  ( _44_ Y ) 
+  ( _43_ B ) ;
+- _22_
+  ( _82_ D ) 
+  ( _43_ Y ) ;
+- _9_
+  ( _51_ Y ) 
+  ( _48_ A ) 
+  ( _44_ A ) ;
+- _10_
+  ( _50_ Y ) 
+  ( _48_ B ) 
+  ( _44_ B ) ;
+- _14_
+  ( _45_ Y ) 
+  ( _44_ C ) ;
+- x[3]
+  ( PIN x[3] ) 
+  ( _50_ A ) 
+  ( _49_ A ) 
+  ( _47_ A ) 
+  ( _45_ A ) ;
+- y[3]
+  ( PIN y[3] ) 
+  ( _50_ B ) 
+  ( _49_ B ) 
+  ( _47_ B ) 
+  ( _45_ B ) ;
+- _11_
+  ( _49_ Y ) 
+  ( _48_ C ) 
+  ( _46_ A ) ;
+- _12_
+  ( _47_ Y ) 
+  ( _46_ B ) ;
+- \FA2.Cout\
+  ( _52_ Q ) 
+  ( _51_ A ) 
+  ( _46_ C ) ;
+- _1_
+  ( _58_ Y ) 
+  ( _52_ D ) ;
+- _17_
+  ( _56_ Y ) 
+  ( _53_ A ) ;
+- _36_
+  ( _54_ Y ) 
+  ( _53_ B ) ;
+- _0_
+  ( _83_ D ) 
+  ( _53_ Y ) ;
+- _34_
+  ( _61_ Y ) 
+  ( _58_ A ) 
+  ( _54_ A ) ;
+- _31_
+  ( _60_ Y ) 
+  ( _58_ B ) 
+  ( _54_ B ) ;
+- _16_
+  ( _55_ Y ) 
+  ( _54_ C ) ;
+- x[2]
+  ( PIN x[2] ) 
+  ( _60_ A ) 
+  ( _59_ A ) 
+  ( _57_ A ) 
+  ( _55_ A ) ;
+- y[2]
+  ( PIN y[2] ) 
+  ( _60_ B ) 
+  ( _59_ B ) 
+  ( _57_ B ) 
+  ( _55_ B ) ;
+- _21_
+  ( _59_ Y ) 
+  ( _58_ C ) 
+  ( _56_ A ) ;
+- _20_
+  ( _57_ Y ) 
+  ( _56_ B ) ;
+- \FA1.Cout\
+  ( _62_ Q ) 
+  ( _61_ A ) 
+  ( _56_ C ) ;
+- _32_
+  ( _68_ Y ) 
+  ( _62_ D ) ;
+- _4_
+  ( _66_ Y ) 
+  ( _63_ A ) ;
+- _2_
+  ( _64_ Y ) 
+  ( _63_ B ) ;
+- _33_
+  ( _84_ D ) 
+  ( _63_ Y ) ;
+- _8_
+  ( _71_ Y ) 
+  ( _68_ A ) 
+  ( _64_ A ) ;
+- _7_
+  ( _70_ Y ) 
+  ( _68_ B ) 
+  ( _64_ B ) ;
+- _3_
+  ( _65_ Y ) 
+  ( _64_ C ) ;
+- x[1]
+  ( PIN x[1] ) 
+  ( _70_ A ) 
+  ( _69_ A ) 
+  ( _67_ A ) 
+  ( _65_ A ) ;
+- y[1]
+  ( PIN y[1] ) 
+  ( _70_ B ) 
+  ( _69_ B ) 
+  ( _67_ B ) 
+  ( _65_ B ) ;
+- _6_
+  ( _69_ Y ) 
+  ( _68_ C ) 
+  ( _66_ A ) ;
+- _5_
+  ( _67_ Y ) 
+  ( _66_ B ) ;
+- \FA0.Cout\
+  ( _72_ Q ) 
+  ( _71_ A ) 
+  ( _66_ C ) ;
+- _18_
+  ( _78_ Y ) 
+  ( _72_ D ) ;
+- _26_
+  ( _76_ Y ) 
+  ( _73_ A ) ;
+- _24_
+  ( _74_ Y ) 
+  ( _73_ B ) ;
+- _19_
+  ( _85_ D ) 
+  ( _73_ Y ) ;
+- _30_
+  ( _81_ Y ) 
+  ( _78_ A ) 
+  ( _74_ A ) ;
+- _29_
+  ( _80_ Y ) 
+  ( _78_ B ) 
+  ( _74_ B ) ;
+- _25_
+  ( _75_ Y ) 
+  ( _74_ C ) ;
+- x[0]
+  ( PIN x[0] ) 
+  ( _80_ A ) 
+  ( _79_ A ) 
+  ( _77_ A ) 
+  ( _75_ A ) ;
+- y[0]
+  ( PIN y[0] ) 
+  ( _80_ B ) 
+  ( _79_ B ) 
+  ( _77_ B ) 
+  ( _75_ B ) ;
+- _28_
+  ( _79_ Y ) 
+  ( _78_ C ) 
+  ( _76_ A ) ;
+- _27_
+  ( _77_ Y ) 
+  ( _76_ B ) ;
+- Cin
+  ( PIN Cin ) 
+  ( _81_ A ) 
+  ( _76_ C ) ;
+END NETS
+
+SPECIALNETS 2 ;
+- gnd
++ FIXED metal1 240 ( 22650 18150 ) ( 23580 * )
+  NEW metal1 240 ( 22650 10950 ) ( 23580 * )
+  NEW metal1 240 ( 22650 3750 ) ( 23580 * )
+  NEW metal1 900 ( 23580 30 ) ( * 18270 ) ;
+- vdd
++ FIXED metal1 240 ( -480 14550 ) ( 450 * )
+  NEW metal1 240 ( -480 7350 ) ( 450 * )
+  NEW metal1 240 ( -480 150 ) ( 450 * )
+  NEW metal1 900 ( -480 30 ) ( * 18270 ) ;
+END SPECIALNETS
+
+END DESIGN
